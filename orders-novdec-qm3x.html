@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FYO Orders · 1 Nov – 12 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--card:#fff;--ink:#1f1b16;--mute:#7a7268;--line:#e7e1d8;--gold:#9a7b4f;--red:#b4232c;--redbg:#fbe9ea;--amb:#a86a00;--ambbg:#fff3dc;--grn:#2f7a4b;--grnbg:#e5f3ea;
+--s-new:#8a8178;--s-emb:#7b3fa0;--s-sti:#1f5fa8;--s-rdy:#a86a00;--s-dis:#2f7a4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font:600 28px/1.1 "Cormorant Garamond",serif;margin:0;letter-spacing:.3px}
+.sub{color:var(--mute);font-size:12.5px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.stat.on{outline:2px solid var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;background:#ebe5dc;border-radius:999px;padding:3px}
+.tab{border:0;background:none;padding:7px 14px;border-radius:999px;font:600 13px Inter;cursor:pointer;color:var(--mute)}
+.tab.on{background:var(--ink);color:#fff}
+input[type=search]{flex:1;min-width:160px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:14px Inter;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 60px}
+.group{margin:18px 0 8px;font:600 12px Inter;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.group i{flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.late{border-color:#e9b3b6}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:12px 12px 4px}
+.on2{font:600 19px "Cormorant Garamond",serif;margin-right:6px}
+.cust{font-weight:600}
+.odate{font-size:12px;color:var(--mute);margin-top:1px}
+.due{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;background:#f0ece5;color:var(--ink)}
+.due.late{background:var(--redbg);color:var(--red)}
+.due.soon{background:var(--ambbg);color:var(--amb)}
+.it{display:flex;gap:12px;padding:8px 12px;border-top:1px dashed var(--line)}
+.it:first-of-type{border-top:0}
+.ph{flex:none;display:block;width:92px}
+.ph img{width:92px;height:122px;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.ph.none{height:122px;border-radius:8px;background:#f0ece5;color:var(--gold);font:600 11.5px/1.3 Inter;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px}
+.iv{flex:1;min-width:0}
+.iv .t{font-size:14.5px}
+.sz{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:4px;padding:0 6px;margin-left:6px}
+.cz{font-size:12.5px;color:#4a3f33;background:#faf6ef;border-left:3px solid var(--gold);padding:5px 8px;margin:6px 0 0;border-radius:0 6px 6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--mute);padding:6px 12px 8px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:4px}
+.p-paid{background:var(--grnbg);color:var(--grn)}
+.p-pend{background:var(--ambbg);color:var(--amb)}
+.disp{color:var(--grn);font-weight:600;margin-top:4px}
+.flag{font-size:12px;background:var(--redbg);color:var(--red);padding:6px 9px;margin:0 12px 8px;border-radius:8px;font-weight:500}
+details{margin:0 12px 10px;font-size:12.5px}
+summary{cursor:pointer;color:var(--gold);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 Inter;margin:6px 0 0;background:#faf8f4;border-radius:8px;padding:8px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:auto}
+.st{border:0;border-right:1px solid var(--line);background:#fff;padding:10px 4px;font:600 11.5px Inter;cursor:pointer;color:var(--mute)}
+.st:last-child{border-right:0}
+.st:disabled{cursor:default;opacity:.55}
+.st.on.emb{background:var(--s-emb);color:#fff}.st.on.sti{background:var(--s-sti);color:#fff}.st.on.rdy{background:var(--s-rdy);color:#fff}.st.on.dis{background:var(--s-dis);color:#fff;opacity:1}
+.upd{font-size:11px;color:var(--mute);padding:5px 12px;border-top:1px dashed var(--line)}
+.stagetag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.banner{background:var(--ambbg);color:var(--amb);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:12.5px}
+.empty{color:var(--mute);padding:30px;text-align:center}
+.tn{max-width:1100px;margin:0 auto;padding:0 16px}
+.tnbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.tnbox h2{font:600 18px "Cormorant Garamond",serif;margin:0 0 8px}
+.tnrow{display:flex;gap:8px}
+.tnrow textarea,.onote textarea{flex:1;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font:13px Inter;resize:vertical;min-height:38px}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font:600 12.5px Inter;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px}
+.tnl{list-style:none;margin:10px 0 0;padding:0;max-height:220px;overflow:auto}
+.tnl li{border-top:1px solid var(--line);padding:7px 0;font-size:13px;display:flex;gap:8px;justify-content:space-between}
+.tnl small{color:var(--mute);font-size:11px;white-space:nowrap}
+.tnl .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px}
+.onote{margin:0 12px 10px}
+.onote .cur{font-size:12.5px;background:#eef4fb;border-left:3px solid var(--s-sti);padding:5px 8px;border-radius:0 6px 6px 0;margin-bottom:6px;white-space:pre-wrap}
+.onote .cur small{display:block;color:var(--mute);font-size:11px}
+.onote .tnrow textarea{min-height:34px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.ph,.ph img{width:84px}.ph img,.ph.none{height:112px}}
+@media print{
+ body{background:#fff;font-size:12px}
+ .bar,.tn,.stages,.onote,.upd,#namebox,#banner,.stats,.noprint{display:none!important}
+ header{padding:0 0 6px}
+ main{padding:0}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .card{break-inside:avoid;border-color:#ccc}
+ .group{margin:10px 0 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fehmida Yousuf — Orders 1 Nov – 12 Dec 2026</h1>
+  <div class="sub">74 Shopify orders placed 1 Nov – 12 Dec 2026 (45 pending, 29 dispatched) · Karachi orders and cancelled orders not included · no prices · tap a photo to see it bigger</div>
+  <div id="namebox" style="margin-top:10px"><input id="myname" placeholder="Aap ka naam (e.g. Usama)" style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:14px Inter;width:220px"></div>
+  <div id="banner"></div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="bar"><div class="bar-in">
+  <div class="tabs"><button class="tab on" data-v="pending">Pending</button><button class="tab" data-v="dispatched">Dispatched</button><button class="tab" data-v="all">All</button></div>
+  <input type="search" id="q" placeholder="Search order #, customer, article, city…">
+  <button class="btn ghost" onclick="window.print()">Print / PDF</button>
+</div></div>
+<div class="tn"><div class="tnbox"><h2>Team notes</h2>
+<div class="tnrow"><textarea id="tnin" placeholder="Note for the whole team (fabric arrived, tailor off today, courier pickup time…)"></textarea><button class="btn" id="tnadd">Add</button></div>
+<ul class="tnl" id="tnl"><li><small>No notes yet.</small></li></ul></div></div>
+<main id="list"></main>
+<script>
+const BASE="https://cdn.shopify.com/s/files/1/0639/8404/2184/files/";
+const SHOP="https://fehmidayousufofficial.com/products/";
+const IMG={"zaibunisa":["zaibunisa","ZS_06847_400x.jpg?v=1754670187"],"chandelle":["chandelle","C66CFA6C-EB13-42A1-A8F6-36EEF2383E0F_400x.jpg?v=1779904322"],"heer-black":["heer-black","02AF38E2-4D30-442E-8F0C-331926CF181C_400x.jpg?v=1777917867"],"zareen":["zareen","E2824EC6-C877-4EEF-862B-152E4E6EB13D_400x.jpg?v=1769262049"],"nysa":["nysa","3D22BB78-73E9-4833-9132-A5DE8B62A907_400x.jpg?v=1772018786"],"almas":["almas","02512E0A-05D1-478B-B7AC-8701C598FD91_400x.jpg?v=1740332449"],"veya":["veya","AKS09657_400x.jpg?v=1789913169"],"gulnaar":["gulnaar","2C64458D-FE3B-4CEB-974C-10CF218EF266_400x.jpg?v=1769347323"],"kylie":["kylie","IMG_8537_400x.jpg?v=1796051055"],"aurelia":["aurelia","E9AD2ABA-2213-4032-9688-9C194594049B_400x.jpg?v=1769693498"],"chandni":["chandni","F58D1663-ED2F-40A1-B80A-D00345CFF92A_400x.jpg?v=1740495953"],"mehrunisa":["mehrunisa","ABEE7A2A-46E3-48F4-B28F-6F5E9619DEE3_400x.jpg?v=1726399943"],"mehrunisa-1":["mehrunisa-1","AE3F384C-93A2-413A-B30D-2D96E8C15861_400x.jpg?v=1745154019"],"jugnu":["jugnu","F6A2B49E-B17E-4E49-85AE-1E66C16CB9DF_400x.jpg?v=1754495669"],"humsafar":["humsafar","6639AF21-3DFA-4E3B-9891-5AC02ACD4B23_400x.jpg?v=1734991494"],"rosa":["rosa","D0D18D1B-A1B5-4D06-BD22-86012132C087_400x.jpg?v=1772923120"],"black-dress":["bautiful-black-dress","5258b6f0-8867-4d86-b9a6-cdf91986214d_400x.jpg?v=1724231808"],"mehreen":["mehreen","20142A2C-3009-4D0B-AC6D-74D932346C82_400x.jpg?v=1778946892"],"rumi":["rumi","70AD6065-6508-4386-B3CB-41371E870144_400x.jpg?v=1777996742"],"meherbano":["meherbano","0F3C7A38-53A7-44A0-89E6-7DDFF3B60975_400x.jpg?v=1745148691"],"lila":["lila","F3BC16E6-B480-4132-99F2-8ABAAEBAB422_400x.jpg?v=1758389766"],"sitara":["sitara","937B9152-3961-4FEC-8AB8-D78BBD320DD9_400x.jpg?v=1736023819"],"elara":["elara","3F65AF99-38ED-4877-803E-35E1993963DB_400x.jpg?v=1760375530"],"eira":["eira","E5010A61-E18F-4661-A303-C629457E8549_400x.jpg?v=1778083460"],"eira-pants":["eira-ballon-pants","00A1CC5A-7774-4CCC-BB49-9B4659ED8BC3_400x.jpg?v=1779211423"],"haseen":["haseen","BF28135C-E8A5-4865-9738-2E6900CAC4F9_400x.jpg?v=1751713035"],"zora":["13","ZS_06199_400x.jpg?v=1754675928"],"rania":["rania","A872D11E-2A02-4C86-9156-EF5A68F11046_400x.jpg?v=1792417628"],"mushk":["mushk","2266FE52-5C14-41A8-BFAC-C142FAF5B211_400x.jpg?v=1755125827"]};
+const ORDERS=[{"n":"2861","d":"2026-12-12","due":"","c":"Samar","ship":"Richmond Hill, CA","pay":"Paid","sf":"Unfulfilled","items":[["ZAIBUNISA","L",1,"zaibunisa","Half sleeves · Can you make the back a bit more modest. Any chance this dress can be made in butter yellow or light pink?"]],"note":"","flag":"No delivery date in Shopify · colour change (butter yellow / light pink) not confirmed yet · same customer as #2860, ship together"},{"n":"2860","d":"2026-12-12","due":"","c":"Samar","ship":"Richmond Hill, CA","pay":"Paid","sf":"Unfulfilled","items":[["Chandelle","L",1,"chandelle","With sleeves · Please make sure the length of the pants are more than 41 inches as I am tall. If you can make the shoulders 16.5 inches that would be nice also."]],"note":"","flag":"No delivery date in Shopify · same customer as #2861, ship together"},{"n":"2859","d":"2026-12-10","due":"","c":"Elysee Ahmed","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["Chandelle","M",1,"chandelle","With sleeves"]],"note":"","flag":"No delivery date in Shopify"},{"n":"2858","d":"2026-12-10","due":"2027-01-10","c":"Aatira Jamil","ship":"Dubai, AE","pay":"Paid","sf":"Unfulfilled","items":[["HEER","M",1,"heer-black",""],["Zareen","M",1,"zareen",""],["NYSA","M",1,"nysa",""]],"note":"10 january"},{"n":"2857","d":"2026-12-10","due":"2026-12-30","c":"Rizwana Khalid","ship":"Sialkot, PK","pay":"Pending","sf":"Unfulfilled","items":[["ALMAS","S",1,"almas","Modest neckline"],["Veya","XS",1,"veya",""]],"note":"30 dec"},{"n":"2856","d":"2026-12-10","due":"2026-12-29","c":"Mohammad Farooq Namit","ship":"Faisalabad, PK","pay":"Pending","sf":"Unfulfilled","items":[["Gulnaar","M",1,"gulnaar","Please extend blouse length to 16\""]],"note":"29 dec"},{"n":"2853","d":"2026-12-06","due":"","c":"Naheed","ship":"Matli (Badin), PK","pay":"Pending","sf":"Unfulfilled","items":[["KYLIE","XS",1,"kylie","Without dupatta"]],"note":"","flag":"No delivery date in Shopify · same customer as #2842"},{"n":"2852","d":"2026-12-06","due":"","c":"Nawaal Aasim","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["ALMAS","XS",1,"almas",""]],"note":"","flag":"No delivery date in Shopify"},{"n":"2851","d":"2026-12-04","due":"2027-01-05","c":"Syed Fakhar Ameer","ship":"Lahore, PK","pay":"Paid","sf":"Unfulfilled","items":[["Aurelia","M",1,"aurelia","dress length = 51 inches, lehenga length = 42.5 inches, sleeve length = 12 inches, same colour as in image"],["Aurelia","M",1,"aurelia","dress length = 50.5 inches, lehenga length = 42 inches, sleeve length = 12 inches, colour is customised shared on whatsapp"]],"note":"colour inspo sent on group\ncolour customisation for article with these measurements:\ndress length = 50.5 inches, lehenga length = 42 inches, sleeve length = 12 inches, colour is customised shared on whatsapp\n\n5 january"},{"n":"2850","d":"2026-12-04","due":"","c":"Muhammad Waseem","ship":"Mardan, PK","pay":"Pending","sf":"Unfulfilled","items":[["NYSA","M",1,"nysa",""]],"note":"","flag":"No delivery date in Shopify"},{"n":"2849","d":"2026-12-03","due":"2027-01-03","c":"Mehak Khan","ship":"Stockholm, SE","pay":"Paid","sf":"Unfulfilled","items":[["Chandelle","XS",1,"chandelle","With sleeves · I would like the sleeves to be sent along with the dress, but not sewn on—just included on the side."]],"note":"3 january\nplease attach sleeves - confirmed by customer","flag":"Note says ATTACH the sleeves (confirmed by customer), not send them separately"},{"n":"2847","d":"2026-12-03","due":"2026-12-30","c":"Dania Shafiq","ship":"Islamabad, PK","pay":"Paid","sf":"Unfulfilled","items":[["CHANDNI","L",1,"chandni",""]],"note":"30 dec"},{"n":"2846","d":"2026-12-02","due":"","c":"Asma Sahar","ship":"Quetta, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","S",1,"mehrunisa",""]],"note":"not on whatsapp","flag":"No delivery date in Shopify · customer not on WhatsApp"},{"n":"2845","d":"2026-12-02","due":"2026-12-20","c":"Dr Jaleesha Zahra Naqvi","ship":"Multan, PK","pay":"Paid","sf":"Unfulfilled","items":[["ZAIBUNISA","M",1,"zaibunisa","Half sleeves · back neckline should be the same as model is wearing please, and front neckline should be a bit modest then shown. thank you"]],"note":"20 dec"},{"n":"2844","d":"2026-12-01","due":"2027-01-01","c":"Mohammed Meher Mughees","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["JUGNU","S",1,"jugnu","Quarter sleeves"]],"note":"delivery 1 jan"},{"n":"2843","d":"2026-12-01","due":"2026-12-25","c":"Amina Hussain","ship":"Lahore, PK","pay":"Paid","sf":"Unfulfilled","items":[["ZAIBUNISA","XL",1,"zaibunisa","Full sleeves · Colour: White"]],"note":"25 dec"},{"n":"2842","d":"2026-12-01","due":"","c":"Naheed","ship":"Matli (Badin), PK","pay":"Pending","sf":"Unfulfilled","items":[["KYLIE","S",1,"kylie","Without dupatta"]],"note":"","flag":"No delivery date in Shopify · same customer as #2853"},{"n":"2840","d":"2026-11-30","due":"2027-01-01","c":"Ammaarah Ali","ship":"Jatlan, Mirpur AJK, PK","pay":"Paid","sf":"Unfulfilled","items":[["ZAIBUNISA","XL",1,"zaibunisa","Full sleeves · Modest neckline · I will WhatsApp measurements for sleeve length and neckline. the sleeves also need to be fully lined"]],"note":"delivery- 1 jan\n\nneckline\n11 and depth 7 inches\nkeep extra cloth inside\nSleeve length 23 inches\nArmhole/underarm: 11 inches\nBicep: 8 inches\nWrist: 4 inches\nlehenga length 58 inches\n\nsleeves- add full lining"},{"n":"2839","d":"2026-11-29","due":"2026-12-15","c":"Salman Mehmood","ship":"Sadiqabad, PK","pay":"Pending","sf":"Fulfilled","items":[["Humsafar","S",1,"humsafar",""]],"note":"delivery - 15 december","fd":"2026-12-07"},{"n":"2838","d":"2026-11-29","due":"2027-01-01","c":"Kinza Liaquat","ship":"Westland, US","pay":"Paid","sf":"Unfulfilled","items":[["ALMAS","M",1,"almas","can you please make it in red color in same fabric. also can you please make the necklace dupatta? please please make it it's very simple"]],"note":"1 january\nsame colour like zahnaseeb she doesn’t want red but purple","flag":"Colour: PURPLE like Zahnaseeb, not red (see note)"},{"n":"2835","d":"2026-11-28","due":"2027-01-05","c":"Farhana Zabin","ship":"Dhaka, BD","pay":"Pending","sf":"Unfulfilled","items":[["Chandelle","L",1,"chandelle","With sleeves"]],"note":"5 january"},{"n":"2834","d":"2026-11-28","due":"2026-12-20","c":"Kainaat Ali","ship":"Bolton, UK","pay":"Paid","sf":"Unfulfilled","items":[["RUMI","XL",1,"rumi",""],["RUMI","M",1,"rumi",""],["RUMI","XS",1,"rumi",""]],"note":"1) Delivery time 3-4 weeks (20th of December)\n\n2) Kainat and keeza will have same sleeves length as shown\n\n3) All three articles will be having ZIP at the side\n\nKainaat\nChest - 17.5\nWaist - 13\nShoulder - 13.5\nArmhole - 8\nHip - 18\nFront neckline deep - 6\nBack neckline deep - 4\nShirt length - 32\nSharara length - 42\n\nNida\nChest - 20\nWaist - 17\nShoulder - 16\nArmhole - 9.5\nHip - 19\nSleeve length - 16\nFront neckline deep - 6\nBack neckline deep - 4\nShirt length - 34\nSharara length - 44\nColour is customised\n\nKeeza\nChest - 24\nWaist - 20.5\nShoulder - 17\nArmhole - 10\nHip - 22\nFront neckline deep - 5\nBack neckline deep - 4\nShirt length - 37\nSharara length - 44","flag":"3 outfits (Kainaat, Nida, Keeza) with separate measurements in the note · side zip on all three"},{"n":"2831","d":"2026-11-27","due":"2026-12-14","c":"Saif Rehman","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["Chandelle","L",1,"chandelle","Without sleeves"]],"note":"delivery 14 dec"},{"n":"2830","d":"2026-11-26","due":"2026-12-28","c":"Nageen Zahid","ship":"Gujranwala, PK","pay":"Pending","sf":"Fulfilled","items":[["Black hand Emblished Dress","S",1,"black-dress",""]],"note":"delivery 28 dec","fd":"2026-12-09"},{"n":"2829","d":"2026-11-26","due":"2026-12-02","c":"Taha Irfan","ship":"Lahore, PK","pay":"Pending","sf":"Fulfilled","items":[["ROSA","XS",1,"rosa",""]],"note":"delivery 2 december","fd":"2026-12-01"},{"n":"2827","d":"2026-11-24","due":"2026-12-30","c":"Tahirah Khan","ship":"Birmingham, UK","pay":"Paid","sf":"Unfulfilled","items":[["Mehreen","S",1,"mehreen",""]],"note":"delivery: 30 dec","flag":"Same address as #2821 (Birmingham), ship together"},{"n":"2825","d":"2026-11-24","due":"2026-12-09","c":"Marwa Abid","ship":"Sialkot, PK","pay":"Pending","sf":"Fulfilled","items":[["Chandelle","S",1,"chandelle","With sleeves"]],"note":"9 dec","fd":"2026-12-09"},{"n":"2823","d":"2026-11-24","due":"","c":"Maria Awan","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","XS",1,"mehrunisa",""]],"note":"","flag":"No delivery date in Shopify"},{"n":"2822","d":"2026-11-23","due":"2026-12-17","c":"Saher Hamza","ship":"Daska, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","L",1,"mehrunisa","color should be dark chocolate"],["MEHRUNISA","M",1,"mehrunisa","color should be bottle green"]],"note":"delivery: 17 december\nshow dye to customer\nColor bottle green (check group)\nSize medium\nCholi length 16\nGala - modest\n\nMehrunissa\nColor chocolate brown (check group)\nSize large\nCholi length 17\nGala - modest\nArm Role 10 inches\nFront arm hole 5 inches\nChest 22\nkeep kandha and bazu a bit loose since the woman is healthy","flag":"Show dye to customer before work · same customer as #2816, ship together"},{"n":"2821","d":"2026-11-23","due":"2026-12-30","c":"Tayyibah Khan","ship":"Birmingham, UK","pay":"Paid","sf":"Unfulfilled","items":[["Mehreen","XS",1,"mehreen",""]],"note":"30 dec","flag":"Same address as #2827 (Birmingham), ship together"},{"n":"2819","d":"2026-11-21","due":"2026-12-25","c":"Shagufta Shahbaz Salman","ship":"Mardan, PK","pay":"Pending","sf":"Unfulfilled","items":[["ZAIBUNISA","M",1,"zaibunisa","Full sleeves · Modest neckline · iska back buhut deep Hy hmare dress k back side wala neckline deep n Hu ziadaa normal Hu as humsafar article neckline bnaye"]],"note":"delivery 25 dec\nmake the back and front of neckline like humsafar article"},{"n":"2818","d":"2026-11-20","due":"","c":"Aroshea Ali","ship":"Lahore, PK","pay":"Paid","sf":"Fulfilled","items":[["Meherbano","M",1,"meherbano",""]],"note":"dispatch from store tomorrow","fd":"2026-11-27"},{"n":"2817","d":"2026-11-20","due":"2026-12-25","c":"Noor Fatima","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["RUMI","S",1,"rumi",""]],"note":"25 dec"},{"n":"2816","d":"2026-11-20","due":"2026-12-17","c":"Saher Hamza","ship":"Daska, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","S",1,"mehrunisa",""]],"note":"delivery; 17 dec\n\ncustom size\nColor black\nSize small\nCholi length 15 inch\nGala depth 5 inches\nWidth 9 inches","flag":"Same customer as #2822, ship together"},{"n":"2814","d":"2026-11-19","due":"2026-12-02","c":"Mehral Shafiq","ship":"Lahore, PK","pay":"Pending","sf":"Fulfilled","items":[["MEHRUNISA","XS",1,"mehrunisa",""]],"note":"2 december","fd":"2026-12-02"},{"n":"2813","d":"2026-11-19","due":"2026-12-19","c":"Fari Masood","ship":"Lahore, PK","pay":"Pending","sf":"Unfulfilled","items":[["Chandelle","M → S",1,"chandelle","Without sleeves"]],"note":"19 december\nneed small size NOT MEDIUM","flag":"Make SMALL, not medium"},{"n":"2810","d":"2026-11-18","due":"2026-12-10","c":"Madiah Tehmoor","ship":"Washington, UK","pay":"Paid","sf":"Unfulfilled","items":[["ALMAS","M",1,"almas",""]],"note":"10 december"},{"n":"2809","d":"2026-11-18","due":"2026-12-25","c":"Saira Ziaurrehman","ship":"Lodhran, PK","pay":"Paid","sf":"Unfulfilled","items":[["LILA","S",1,"lila",""]],"note":"25 december"},{"n":"2808","d":"2026-11-18","due":"2026-12-20","c":"Zohra Batool","ship":"Quetta, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","L",1,"mehrunisa",""]],"note":"sleeves 22.5 inches\ndelivery: 20 december"},{"n":"2806","d":"2026-11-17","due":"2026-12-05","c":"Safia Parveen","ship":"Jhelum, PK","pay":"Pending","sf":"Fulfilled","items":[["Meherbano","M",1,"meherbano",""]],"note":"5 december","fd":"2026-12-07"},{"n":"2805","d":"2026-11-16","due":"2026-12-20","c":"Hassan Ali","ship":"Ghotki, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","M → L",1,"mehrunisa","choli length 17 inches"]],"note":"delivery 20 dec\n\nchange to size large\ncholi 17 inches"},{"n":"2804","d":"2026-11-16","due":"2026-12-22","c":"Aqsa Noureen","ship":"Bolton, UK","pay":"Paid","sf":"Unfulfilled","items":[["CHANDNI","S",1,"chandni",""],["MEHRUNISA","S",1,"mehrunisa",""]],"note":"22 december"},{"n":"2803","d":"2026-11-16","due":"2026-12-30","c":"Iqra Ahmed","ship":"Dina, PK","pay":"Paid","sf":"Unfulfilled","items":[["Chandelle","M",1,"chandelle","With sleeves · if the neckline can be a little modest please thankyou"]],"note":"delivery; 30 december\n\nneckline modest:\nshoulder 15"},{"n":"2802","d":"2026-11-16","due":"2026-12-05","c":"Urooj","ship":"Mardan, PK","pay":"Pending","sf":"Fulfilled","items":[["Sitara","L",1,"sitara",""]],"note":"delivery 5 dec","fd":"2026-12-04"},{"n":"2797","d":"2026-11-12","due":"2027-01-15","c":"Laiba Intisar","ship":"Mandi Bahauddin, PK","pay":"Paid","sf":"Unfulfilled","items":[["Elara","Custom",1,"elara","Shoulders - 14.5”. Chest - 36”. Choli length - 17” (modest). Upper Waist - 29”. Lehenga length - 47”. (Lehenga straps attached and belt given). Colour customised to pink colour of NOORÈ lehenga (reference picture sent on WhatsApp.)"]],"note":"delivery: 15 january\n\nCustomisations:\nShoulders - 14.5”\nChest - 36”\nCholi length - 17” (modest)\nUpper Waist - 29”\nLehenga length - 47”. (Lehenga straps attached and belt given)\n\nColour Customised to pink colour of NOORÈ lehenga - reference picture attached"},{"n":"2796","d":"2026-11-12","due":"2026-12-20","c":"Aiman Alam","ship":"Huddersfield, UK","pay":"Paid","sf":"Unfulfilled","items":[["EIRA","S",1,"eira","modest neckline of possible"]],"note":"20 dec"},{"n":"2795","d":"2026-11-11","due":"2026-11-19","c":"Ibrar Ul Haq","ship":"Mandi Bahauddin, PK","pay":"Paid","sf":"Fulfilled","items":[["Humsafar","M",1,"humsafar",""]],"note":"sleeves length 23 inches\n19 nov","fd":"2026-11-18"},{"n":"2794","d":"2026-11-10","due":"2026-12-10","c":"Sobia Razaq","ship":"Haripur, PK","pay":"Pending","sf":"Unfulfilled","items":[["Haseen","S",1,"haseen",""]],"note":"delivery: 10 December"},{"n":"2793","d":"2026-11-10","due":"2026-12-20","c":"Aliza Khwaja","ship":"New Hyde Park, US","pay":"Paid","sf":"Unfulfilled","items":[["ZORA","XS",1,"zora",""]],"note":"20 dec"},{"n":"2792","d":"2026-11-10","due":"2026-12-01","c":"Aisha Shaban","ship":"Watford, UK","pay":"Paid","sf":"Fulfilled","items":[["Humsafar","M",1,"humsafar","length 173cm"]],"note":"delivery: 1 dec\n\nShoulders: 16 inches\nBust: 41 inches\nWaist for shirt: 38 inches\nHips: 44 inches\nArmhole: 22 inches (11 one side…19 all round)\nSleeve length: 24 inches\nSleeve end hole: 8 inches\nTrouser length: 44 inches\nThigh: 30 inches\nAbaya length: 58/60 inches","fd":"2026-12-01"},{"n":"2791","d":"2026-11-10","due":"2026-11-22","c":"Rida Usman","ship":"Jeddah, SA","pay":"Paid","sf":"Fulfilled","items":[["Chandelle","L",1,"chandelle","With sleeves · my size is medium to large and I want same deep neck like model and fitted sleeves and little longer duppata than this"]],"note":"22 nov\n\nmeasurements- refer to group\ndont want pearls on neckline on one side both sides should have embroidery\nIMP: ZIP ON BACK NOT ON SIDE","fd":"2026-11-20"},{"n":"2790","d":"2026-11-09","due":"2026-11-19","c":"Arisha Sajjad","ship":"Hyderabad, PK","pay":"Pending","sf":"Fulfilled","items":[["MEHRUNISA","Custom",1,"mehrunisa",""]],"note":"delivery; 19 nov\n\ncustom colour (ask for references) - show shade to customer\ncustom;\nCholi length is 15\nAnd 19 from chest\nwork on the lehnga will also be different (ask for references)\n\nSleeve length: 12.5\nEach shoulder: 3\nSleeve hole: 15\nCholi length: 15\nShoulder: 15\nNeck width: 7 front\nNeck length: 4 front\nAnd back neck length: 3 and back width 6\nWaist i wear 32 in jeans","fd":"2026-11-28"},{"n":"2789","d":"2026-11-09","due":"2026-11-30","c":"Zaki Sayyed","ship":"Dubai, AE","pay":"Paid","sf":"Fulfilled","items":[["Sitara","M",1,"sitara",""]],"note":"30 nov","fd":"2026-11-27"},{"n":"2787","d":"2026-11-08","due":"","c":"Fateh Ahmad Farooqi","ship":"Chenab Nagar, PK","pay":"Pending","sf":"Fulfilled","items":[["ALMAS","S",1,"almas","Modest neckline"]],"note":"","fd":"2026-12-02"},{"n":"2785","d":"2026-11-08","due":"2026-12-10","c":"Mohsina Patel","ship":"Mississauga, CA","pay":"Paid","sf":"Unfulfilled","items":[["Chandelle","S",1,"chandelle","With sleeves"]],"note":"10 december"},{"n":"2784","d":"2026-11-08","due":"2026-12-15","c":"Ema Talukder","ship":"Leeds, UK","pay":"Paid","sf":"Fulfilled","items":[["MEHRUNISA","L",1,"mehrunisa",""]],"note":"15 dec","fd":"2026-12-10","trk":"DHL Express 1792681612"},{"n":"2783","d":"2026-11-07","due":"2026-12-04","c":"Ayeshs Malik","ship":"Lahore, PK","pay":"Paid","sf":"Fulfilled","items":[["Gulnaar","M",1,"gulnaar","Ordering size medium, modest back pls, Lehnga length: 45 inches & choli length 16.5 inches"]],"note":"delivery: 4 dec\n\nI want to order size medium\nback fully covered\nLehnga length - 45 inches\nCholi length - 16.5 inches","fd":"2026-12-06"},{"n":"2782","d":"2026-11-07","due":"2026-11-30","c":"Anshika Sharma","ship":"Ryde, AU","pay":"Paid","sf":"Fulfilled","items":[["Chandelle","M",1,"chandelle","Without sleeves · Shoulder to Shoulder 14 inches  Armhole 18 Inches Bust 40 Inches High Waist 28 Inches Hip 39.12 Inches Bottom Length with heels 43 Inches"]],"note":"30 nov\n\nDiameter is 12.5 inches\nDepth: 5 inch from base of the neck\nand thigh diameter is 26 inch\nWaist: 28 inch\nBust: 39 inch","fd":"2026-12-01"},{"n":"2781","d":"2026-11-06","due":"2026-12-10","c":"Nahida Ahmadi","ship":"El Cajon, US","pay":"Paid","sf":"Fulfilled","items":[["RANIA","XS",1,"rania","I need this dress to be delivered by December 10th"]],"note":"10 december","fd":"2026-12-09"},{"n":"2780","d":"2026-11-06","due":"2026-11-21","c":"Saif Rehman","ship":"Lahore, PK","pay":"Pending","sf":"Fulfilled","items":[["Chandelle","S",1,"chandelle","With sleeves"]],"note":"21 nov\n\nWithout sleeves","fd":"2026-11-27"},{"n":"2778","d":"2026-11-05","due":"2026-11-18","c":"Rabia Fatima","ship":"Anna, US","pay":"Paid","sf":"Fulfilled","items":[["Eira (Ballon pants)","M",1,"eira-pants",""]],"note":"18 nov","fd":"2026-11-12","trk":"DHL Express 1622092592"},{"n":"2776","d":"2026-11-04","due":"2026-11-12","c":"Kaynat Arshad","ship":"Lahore, PK","pay":"Pending","sf":"Fulfilled","items":[["Haseen","S",1,"haseen",""]],"note":"12 nov","fd":"2026-11-05"},{"n":"2775","d":"2026-11-04","due":"2026-12-05","c":"Salima Nota","ship":"Carrollton, US","pay":"Paid","sf":"Fulfilled","items":[["Chandelle","M",1,"chandelle","With sleeves · check WhatsApp. long sheer sleeve with pearls. leave some fabric to loosen outfit and sleeve to size large pregnancy"]],"note":"5 dec","fd":"2026-12-03"},{"n":"2774","d":"2026-11-04","due":"2027-01-15","c":"Subia Majid","ship":"Attock (Hazro), PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","Custom",4,"mehrunisa",""]],"note":"delivery date: 15 January\nshow dye to customer\nwant to see dye\nCustom Measurements & Colour;\nRefer to group","flag":"Show dye to customer before work · measurements and colour are in the WhatsApp group"},{"n":"2772","d":"2026-11-04","due":"2026-11-15","c":"Saman Ali","ship":"Lahore, PK","pay":"Pending","sf":"Fulfilled","items":[["Haseen","L",1,"haseen",""]],"note":"15 nov\nLeave 2 inches inside of shirt for alterations\n11 inches sleeves","fd":"2026-11-16"},{"n":"2770","d":"2026-11-03","due":"2026-11-18","c":"Aamna Saeed","ship":"Woodbury, US","pay":"Paid","sf":"Fulfilled","items":[["Eira (Ballon pants)","XS",1,"eira-pants",""]],"note":"Delivery 18 nov\n\nAAMNA size\n\n24 waist\narms length 21\narm hole 11\nwrist 6\nshoulders across 13.5\nNeck 13 in\nchest 32\nhips 34\nfull maxi length 56\npants length 39\nthigh 19\nShort shirt length 32.5","fd":"2026-11-06","trk":"DHL Express 2257632381"},{"n":"2768","d":"2026-11-03","due":"2026-12-01","c":"Sufyan Arshad","ship":"Bankhurma, Mirpur AJK, PK","pay":"Paid","sf":"Fulfilled","items":[["MEHRUNISA","L",1,"mehrunisa-1","Modest neckline · modest back 5inches front neck 7.5inches neck width 11.5 inches"]],"note":"1 dec","fd":"2026-12-07"},{"n":"2767","d":"2026-11-03","due":"2026-12-01","c":"Onood Ghayur","ship":"Los Angeles, US","pay":"Paid","sf":"Fulfilled","items":[["CHANDNI","S",1,"chandni",""]],"note":"1 dec","fd":"2026-11-27"},{"n":"2766","d":"2026-11-02","due":"2026-11-23","c":"Noshi Sherazi","ship":"Sargodha, PK","pay":"Pending","sf":"Fulfilled","items":[["MEHRUNISA","L",1,"mehrunisa","for the depth of the neckline, the length must be 4.5 inches"]],"note":"23 nov","fd":"2026-11-23"},{"n":"2765","d":"2026-11-02","due":"2026-12-01","c":"Muhammad Shair","ship":"Gujrat, PK","pay":"Paid","sf":"Unfulfilled","items":[["MUSHK","S",1,"mushk","Choli length 17inch's"]],"note":"Custom colour: same colour as gulnaar and same colour combination for embroidery as on gulnaar\n\nfor lehenga - keep the muskh laces on lehenga same\n\n1 dec"},{"n":"2764","d":"2026-11-02","due":"2026-11-22","c":"Nuzhat Uddin","ship":"Westmontrose, CA","pay":"Paid","sf":"Fulfilled","items":[["ZAIBUNISA","S",1,"zaibunisa","Full sleeves · Modest neckline"]],"note":"22 nov","fd":"2026-11-20"},{"n":"2763","d":"2026-11-02","due":"2026-12-05","c":"Bawan Sandhu","ship":"Surrey, CA","pay":"Paid","sf":"Unfulfilled","items":[["Mehreen","S",1,"mehreen",""]],"note":"5 dec"},{"n":"2762","d":"2026-11-01","due":"","c":"Yumna Tariq","ship":"Bhakkar, PK","pay":"Pending","sf":"Unfulfilled","items":[["MEHRUNISA","Custom",1,"mehrunisa-1","Modest neckline · sharara to be replaced by flared trouser"]],"note":"","flag":"No delivery date in Shopify · size is Custom but no measurements in Shopify"},{"n":"2761","d":"2026-11-01","due":"","c":"Roma Hussain","ship":"Bristol, UK","pay":"Paid","sf":"Fulfilled","items":[["Humsafar","S",1,"humsafar",""]],"note":"","fd":"2026-11-06","trk":"DHL Express 2257629673"}];
+const STAGES=[["new","Not started"],["emb","Embroidery"],["sti","Stitching"],["rdy","Ready"],["dis","Dispatched"]];
+const SNAME=Object.fromEntries(STAGES);
+const SCOLOR={new:"var(--s-new)",emb:"var(--s-emb)",sti:"var(--s-sti)",rdy:"var(--s-rdy)",dis:"var(--s-dis)"};
+const TODAY=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
+let notes={}, tnotes=[];
+let state={}; // n -> {stage,by,at}
+let view="pending", filt=null, q="";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shipped=o=>o.sf==="Fulfilled";
+const stageOf=o=>shipped(o)?"dis":((state[o.n]&&state[o.n].stage)||"new");
+const dd=o=>{if(!o.due)return 999;const [y,m,d]=o.due.split("-").map(Number);return Math.round((new Date(y,m-1,d)-TODAY)/864e5)};
+const fmtDate=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return t.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+(y!==2026?" "+y:"")};
+function dueTag(o){
+ if(stageOf(o)==="dis")return o.due?`<span class="due">Due ${fmtDate(o.due)}</span>`:"";
+ if(!o.due)return `<span class="due soon">No date</span>`;
+ const n=dd(o);
+ if(n<0)return `<span class="due late">${fmtDate(o.due)} · ${-n}d late</span>`;
+ if(n===0)return `<span class="due late">Due today</span>`;
+ if(n<=3)return `<span class="due soon">${fmtDate(o.due)} · ${n}d</span>`;
+ return `<span class="due">Due ${fmtDate(o.due)}</span>`}
+function pic(k){const v=IMG[k];
+ if(!v)return `<span class="ph none">No photo</span>`;
+ return `<a class="ph" href="${BASE+v[1].replace("_400x.","_1200x.")}" target="_blank" rel="noopener"><img src="${BASE+v[1]}" data-h="${esc(v[0])}" alt="" loading="lazy"></a>`}
+// if a photo fails to load, show a link to the product page instead
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.h)return;const a=im.closest("a.ph");if(!a)return;
+ a.classList.add("none");a.href=SHOP+im.dataset.h;a.textContent="View design on website"},true);
+function card(o){
+ const s=stageOf(o), late=dd(o)<0&&s!=="dis", sh=shipped(o);
+ const items=o.items.map(i=>`<div class="it">${pic(i[3])}<div class="iv"><div class="t"><b>${esc(i[0])}</b><span class="sz">${esc(i[1])}</span>${i[2]>1?` <b>×${i[2]}</b>`:""}</div>${i[4]?`<div class="cz">${esc(i[4])}</div>`:""}</div></div>`).join("");
+ const st=state[o.n];
+ const upd=!sh&&st&&st.at?`<div class="upd">${esc(SNAME[st.stage])} · ${new Date(st.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${st.by?` · by ${esc(st.by)}`:""}</div>`:"";
+ const btns=STAGES.slice(1).map(([k,l])=>`<button class="st ${k}${s===k?" on":""}" data-n="${o.n}" data-s="${k}" ${sh?"disabled":""}>${l}</button>`).join("");
+ const disp=o.fd?`<div class="disp">Dispatched ${fmtDate(o.fd)}${o.trk?` · ${esc(o.trk)}`:""}</div>`:"";
+ return `<div class="card${late?" late":""}">
+  <div class="hd"><div><span class="on2">#${o.n}</span><span class="cust">${esc(o.c)}</span><div class="odate">Ordered ${fmtDate(o.d)} · ${esc(o.ship)}</div></div>${dueTag(o)}</div>
+  ${items}
+  <div class="small"><span class="pill ${o.pay==="Paid"?"p-paid":"p-pend"}">${o.pay==="Paid"?"Paid":"Payment pending"}</span><span class="stagetag" style="background:${SCOLOR[s]}">${SNAME[s]}</span>${disp}</div>
+  ${o.flag?`<div class="flag">⚠ ${esc(o.flag)}</div>`:""}
+  ${o.note?`<details open><summary>Notes & measurements</summary><pre>${esc(o.note)}</pre></details>`:""}
+  ${sh?"":`<div class="onote">${notes[o.n]&&notes[o.n].text?`<div class="cur">${esc(notes[o.n].text)}<small>${new Date(notes[o.n].at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${notes[o.n].by?` · ${esc(notes[o.n].by)}`:""}</small></div>`:""}<div class="tnrow"><textarea data-on="${o.n}" placeholder="Production note for #${o.n}…"></textarea><button class="btn onsave" data-n="${o.n}">Save</button></div></div>`}
+  ${upd}
+  <div class="stages">${btns}</div></div>`}
+function render(){
+ const counts={new:0,emb:0,sti:0,rdy:0,dis:0};ORDERS.forEach(o=>counts[stageOf(o)]++);
+ document.getElementById("stats").innerHTML=STAGES.map(([k,l])=>`<div class="stat${filt===k?" on":""}" data-f="${k}"><b style="color:${SCOLOR[k]}">${counts[k]}</b><span>${l}</span></div>`).join("");
+ let list=ORDERS.filter(o=>view==="all"?true:view==="dispatched"?stageOf(o)==="dis":stageOf(o)!=="dis");
+ if(filt&&filt!=="dis"&&view==="pending")list=list.filter(o=>stageOf(o)===filt);
+ if(q){const t=q.toLowerCase().replace(/^#/,"");list=list.filter(o=>(o.n+" "+o.c+" "+o.items.map(i=>i[0]+" "+i[1]).join(" ")+" "+o.ship).toLowerCase().includes(t))}
+ if(view==="pending")list.sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||a.n.localeCompare(b.n));
+ else if(view==="dispatched")list.sort((a,b)=>(b.fd||"0").localeCompare(a.fd||"0")||b.n.localeCompare(a.n));
+ else list.sort((a,b)=>b.n.localeCompare(a.n));
+ const el=document.getElementById("list");
+ const keep={};el.querySelectorAll("textarea[data-on]").forEach(a=>{if(a.value)keep[a.dataset.on]=a.value});const foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.on:null;
+ if(!list.length){el.innerHTML=`<div class="empty">No orders here.</div>`;return}
+ let html="";
+ const grid=(t,L)=>L.length?`<div class="group">${t} · ${L.length}<i></i></div><div class="grid">${L.map(card).join("")}</div>`:"";
+ if(view==="pending"){
+  html+=grid("Overdue / due today",list.filter(o=>o.due&&dd(o)<=0));
+  html+=grid("Next 7 days",list.filter(o=>o.due&&dd(o)>0&&dd(o)<=7));
+  html+=grid("Later",list.filter(o=>o.due&&dd(o)>7));
+  html+=grid("No delivery date",list.filter(o=>!o.due));
+ } else if(view==="dispatched") html=grid("Dispatched",list);
+ else {html+=grid("December",list.filter(o=>o.d>="2026-12-01"));html+=grid("November",list.filter(o=>o.d<"2026-12-01"))}
+ el.innerHTML=html;
+ Object.entries(keep).forEach(([n,v])=>{const a=el.querySelector(`textarea[data-on="${n}"]`);if(a)a.value=v});if(foc){const a=el.querySelector(`textarea[data-on="${foc}"]`);if(a)a.focus()}
+}
+
+const API="https://script.google.com/macros/s/AKfycbyY7OjcmQyd5WM18XpWUBMchUg8WtLA_GTw30qS6YVIOTCvp-dK76lCEMy7ilipi5kzsw/exec", KEY="-jBFYlbrWT2DrFKb8jldXl7_";
+let me="";try{me=localStorage.getItem("fyo_name")||""}catch(_){}
+const nm=document.getElementById("myname");nm.value=me;nm.onchange=()=>{me=nm.value.trim();try{localStorage.setItem("fyo_name",me)}catch(_){}};
+function banner(m){document.getElementById("banner").innerHTML=m?`<div class="banner">${m}</div>`:""}
+function needName(){if(!me){banner("Pehle upar apna naam likhen, phir update karen.");nm.focus();return true}return false}
+async function post(body){
+ const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:KEY,by:me,...body})});
+ const j=await r.json();if(!j.ok)throw j;}
+let loading=false;
+async function load(){if(loading)return;loading=true;
+ try{const r=await fetch(API+"?key="+encodeURIComponent(KEY)+"&t="+Date.now());const j=await r.json();
+  if(j.error)throw j;state=j.stages||{};notes=j.notes||{};tnotes=j.team||[];render();renderTN();if(document.getElementById("banner").textContent.includes("load"))banner("")}
+ catch(e){banner("Saved stages load nahi ho sake — internet check karen. Orders neeche dekh sakte hain.")}finally{loading=false}}
+function renderTN(){const el=document.getElementById("tnl");
+ if(!tnotes.length){el.innerHTML='<li><small>No notes yet.</small></li>';return}
+ el.innerHTML=tnotes.map(n=>`<li><span>${esc(n.text)}</span><span><small>${new Date(n.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${n.by?` · ${esc(n.by)}`:""}</small> <button class="x" data-id="${esc(n.id)}" title="Delete">✕</button></span></li>`).join("")}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;view=b.dataset.v;filt=null;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()};
+document.getElementById("stats").onclick=e=>{const s=e.target.closest(".stat");if(!s)return;const f=s.dataset.f;
+ if(f==="dis"){view="dispatched";filt=null}else{view="pending";filt=filt===f?null:f}
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===view));render()};
+document.getElementById("q").oninput=e=>{q=e.target.value.trim();render()};
+const busy={};
+document.getElementById("list").addEventListener("click",async e=>{
+ const b=e.target.closest(".st");if(b){const n=b.dataset.n;const o=ORDERS.find(x=>x.n===n);if(!o||shipped(o))return;if(needName())return;let s=b.dataset.s;
+  if(stageOf(o)===s)s="new";if(busy[n])return;busy[n]=1;const prev=state[n];state[n]={stage:s,at:Date.now(),by:me};render();
+  try{await post({action:"stage",n,stage:s})}catch(_){state[n]=prev;render();banner("Save nahi hua — dobara try karen.")}finally{delete busy[n]}return}
+ const sv=e.target.closest(".onsave");if(sv){if(needName())return;const n=sv.dataset.n;const ta=document.querySelector(`textarea[data-on="${n}"]`);const v=ta.value.trim();
+  sv.disabled=true;try{await post({action:"note",n,text:v});notes[n]={text:v,by:me,at:Date.now()};ta.value="";render()}catch(_){banner("Save nahi hua — dobara try karen.")}finally{sv.disabled=false}}
+});
+document.getElementById("tnadd").onclick=async()=>{if(needName())return;const i=document.getElementById("tnin");const v=i.value.trim();if(!v)return;
+ const b=document.getElementById("tnadd");b.disabled=true;try{await post({action:"team",text:v});i.value="";await load()}catch(_){banner("Save nahi hua — dobara try karen.")}finally{b.disabled=false}};
+document.getElementById("tnl").onclick=async e=>{const x=e.target.closest(".x");if(!x)return;if(needName())return;try{await post({action:"teamdel",id:x.dataset.id});await load()}catch(_){banner("Save nahi hua — dobara try karen.")}};
+// print: show every order, notes open
+let printView=null;
+window.addEventListener("beforeprint",()=>{printView=view;view="all";filt=null;q="";document.getElementById("q").value="";render();document.querySelectorAll("details").forEach(d=>d.open=true)});
+window.addEventListener("afterprint",()=>{if(printView){view=printView;printView=null;render()}});
+render();renderTN();
+load();setInterval(()=>{if(!document.hidden&&!document.activeElement.matches("textarea"))load()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
